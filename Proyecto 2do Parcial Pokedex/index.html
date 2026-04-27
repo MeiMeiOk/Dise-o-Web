@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Pokedex</title>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <img src="pokedex_img-removebg-preview.png" alt="Pokedex" class="login-logo">
+    <h1>Iniciar sesion</h1>
+    <input type="text" id="loginUser" placeholder="Usuario" required>
+    <input type="password" id="loginPassword" placeholder="Contrasena" required>
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="appShell" class="hidden">
+<div id="toast" class="toast"></div>
+
+<header class="navbar">
+  <button id="homeButton" class="logo-button" type="button" aria-label="Ir a la primera pagina">
+    <img src="pokedex_img-removebg-preview.png" alt="Imagen de la Pokedex">
+  </button>
+
+  <div class="top-controls">
+    <div id="pokemonControls" class="search-container">
+      <input type="text" id="searchInput" placeholder="Buscar Pokemon...">
+      <select id="typeFilter">
+        <option value="">Todos los tipos</option>
+      </select>
+      <select id="generationFilter">
+        <option value="">Todas las generaciones</option>
+      </select>
+      <button id="teamButton">Ver equipo</button>
+      <button id="darkModeButton"><img src="pokebolaobscuro.png" alt="modo obscuro" class="img-modo"></button>
+    </div>
+
+    <div id="moveControls" class="search-container hidden">
+      <input type="text" id="moveSearchInput" placeholder="Buscar movimiento...">
+      <button id="darkModeButtonMoves" type="button"><img src="pokebolaobscuro.png" alt="modo obscuro" class="img-modo"></button>
+    </div>
+
+    <div id="itemControls" class="search-container hidden">
+      <input type="text" id="itemSearchInput" placeholder="Buscar item...">
+      <button id="darkModeButtonItems" type="button"><img src="pokebolaobscuro.png" alt="modo obscuro" class="img-modo"></button>
+    </div>
+  </div>
+</header>
+
+<div class="modules-bar">
+  <div class="module-tabs">
+    <button id="pokemonModuleButton" class="module-tab active" type="button">Pokemon</button>
+    <button id="movesModuleButton" class="module-tab" type="button">Movimientos</button>
+    <button id="itemsModuleButton" class="module-tab" type="button">Items</button>
+  </div>
+</div>
+
+<main>
+  <section id="pokemonSection" class="module-section">
+    <div id="pokemonContainer" class="pokemon-container"></div>
+    <div class="paginacion">
+      <button id="previousButton" style="display: none;">Anterior</button>
+      <span id="pageInfo"></span>
+      <button id="nextButton">Siguientes</button>
+    </div>
+  </section>
+
+  <section id="moveSection" class="module-section hidden">
+    <div id="moveContainer" class="pokemon-container"></div>
+  </section>
+
+  <section id="itemSection" class="module-section hidden">
+    <div id="itemContainer" class="pokemon-container"></div>
+  </section>
+</main>
+
+<!-- Modal para ver el equipo -->
+<div id="teamModal" class="modal">
+  <div class="modal-content">
+    <span class="close close-team"></span>
+    <h2>Mi Equipo</h2>
+    <div id="team-body"></div>
+  </div>
+</div>
+
+<!-- Modal para renombrar un Pokémon -->
+<div id="renameModal" class="modal">
+  <div class="modal-content">
+    <span class="close close-rename"></span>
+    <h2>Renombrar Pokémon</h2>
+    <form id="renameForm">
+      <input type="hidden" id="renamePokemonId">
+      <input id="renameInput" type="text" placeholder="Nuevo nombre" required>
+      <button type="submit" class="modal-action-button">Guardar nombre</button>
+    </form>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close"></span>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</div>
+</body>
+</html>
